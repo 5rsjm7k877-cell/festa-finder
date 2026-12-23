@@ -253,6 +253,21 @@ label{line-height:1.45}
 .calendar-day.selected.has-event::before{background:#fff}
 .calendar-day.selected.has-reminder::after{background:#fbbf24}
 .calendar-day.has-event,.calendar-day.has-reminder{padding-bottom:12px}
+
+/* v110: stronger, distinct calendar date categories */
+.calendar-day{background:#f8fafc;color:#334155}
+.calendar-day.has-event{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.calendar-day.has-reminder{background:#ffedd5;color:#9a3412;border-color:#fdba74;box-shadow:none}
+.calendar-day.has-event.has-reminder{
+  background:linear-gradient(135deg,#d1fae5 0%,#d1fae5 49%,#ffedd5 51%,#ffedd5 100%);
+  color:#334155;border-color:#cbd5e1;
+}
+.calendar-day.selected{background:#334155!important;color:#fff!important;border-color:#1e293b!important}
+.calendar-day.today:not(.selected){border:2px solid #2563eb}
+.calendar-day.has-event::before{background:#047857}
+.calendar-day.has-reminder::after{background:#c2410c}
+.calendar-day.selected.has-event::before{background:#6ee7b7}
+.calendar-day.selected.has-reminder::after{background:#fdba74}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -439,5 +454,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-109").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-110").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
