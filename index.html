@@ -77,6 +77,17 @@ input,select,textarea{background:#fff;color:#172033;border-color:#cbd5e1}
 #reminderView .reminder-form>div{min-width:0;width:100%}
 #reminderView .reminder-form input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 @media(max-width:480px){.dashboard{grid-template-columns:48px minmax(0,1fr);gap:7px}.dashboard-switch-tab{flex-basis:145px;height:145px;min-height:145px;padding:10px 6px;font-size:12px}.dashboard-stage{padding:9px!important;min-height:390px}}
+
+/* v94: constrain native iOS date/time fields inside the reminder stage */
+#reminderView,
+#reminderView .reminder-content,
+#reminderView .reminder-form,
+#reminderView .reminder-form>div{min-width:0!important;width:100%;max-width:100%;box-sizing:border-box}
+#reminderView .reminder-form>div{overflow:hidden}
+#reminderView .reminder-form input,
+#reminderView .reminder-form input[type="date"],
+#reminderView .reminder-form input[type="time"]{display:block;width:100%!important;max-width:100%!important;min-width:0!important;inline-size:100%!important;max-inline-size:100%!important;min-inline-size:0!important;box-sizing:border-box;padding:10px 4px;font-size:14px;-webkit-appearance:none;appearance:none}
+#reminderView .reminder-form input::-webkit-date-and-time-value{text-align:left}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -260,5 +271,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-93").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-94").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
