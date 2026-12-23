@@ -216,6 +216,32 @@ label{line-height:1.45}
   #savedEvents .event h3{font-size:16px}
   #savedEvents .event .actions .btn{flex:1 1 135px}
 }
+
+/* v106: clearer reminder list cards and calendar day feedback */
+#reminderView .reminder-content{min-width:0}
+#reminderView #reminderList{margin-top:14px}
+#reminderList .reminder-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 12px;margin-top:9px;border:1px solid #e2e8f0;
+  border-radius:12px;background:#f8fafc;
+}
+#reminderList .reminder-item>div{min-width:0;flex:1}
+#reminderList .reminder-item strong{
+  display:block;color:#172033;font-size:14px;line-height:1.5;
+  overflow-wrap:anywhere;word-break:normal;
+}
+#reminderList .reminder-item small{
+  display:block;margin-top:4px;color:#64748b;font-size:12px;line-height:1.5;
+}
+#reminderList .reminder-item .btn{
+  flex:0 0 auto;min-height:40px;padding:8px 13px;font-size:13px;
+}
+#calendarDayInfo{margin-top:10px;padding:9px 10px;border-radius:10px;background:#f1f5f9;line-height:1.6}
+@media(max-width:480px){
+  #reminderList .reminder-item{padding:11px 10px;gap:8px}
+  #reminderList .reminder-item strong{font-size:13px}
+  #reminderList .reminder-item .btn{padding:8px 10px}
+}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -402,5 +428,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-104").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-106").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
