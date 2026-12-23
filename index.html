@@ -13,11 +13,16 @@ function render(){
  if(a)terms.push(a+"以降 開催");
  if(b)terms.push(b+"まで 開催");
  const query=terms.join(" ");
- const google="https://www.google.com/search?q="+encodeURIComponent(query);
- const yahoo="https://search.yahoo.co.jp/search?p="+encodeURIComponent(query);
- const xsearch="https://x.com/search?q="+encodeURIComponent(query);
- $("count").textContent="検索条件を反映";
- $("results").innerHTML='<p class="meta">入力した地域・キーワード・日付・ジャンルを使って、外部検索サイトで実在イベントを探します。検索結果は各サイト側で表示されます。</p><div class="event"><h3>Googleで検索</h3><p class="meta">公式サイト・開催概要・最新のお知らせを探す</p><p><a class="btn secondary" href="'+google+'" target="_blank" rel="noopener">Google検索を開く</a></p></div><div class="event"><h3>Yahoo!検索</h3><p class="meta">地域情報サイトやイベント告知を探す</p><p><a class="btn secondary" href="'+yahoo+'" target="_blank" rel="noopener">Yahoo!検索を開く</a></p></div><div class="event"><h3>Xで検索</h3><p class="meta">主催者・会場の最新投稿を探す</p><p><a class="btn secondary" href="'+xsearch+'" target="_blank" rel="noopener">X検索を開く</a></p></div><p class="notice">注意：現段階では検索サイトへのリンクを生成する機能です。検索結果をアプリ内に自動取得・一覧表示する機能は、利用可能なイベントAPIまたはサーバー連携の追加後に実装します。</p>';
+ const makeGoogle=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+ const links=[
+  ["Google・全体検索",makeGoogle(query),"一般のイベント情報・公式サイト"],
+  ["イベントポータル検索",makeGoogle(query+" site:walkerplus.com OR site:eplus.jp OR site:t.pia.jp"),"Walkerplus・イープラス・チケットぴあ"],
+  ["公式サイト優先検索",makeGoogle(query+" 公式 site:*.jp"),"主催者・会場の公式発表を探す"],
+  ["Yahoo!検索","https://search.yahoo.co.jp/search?p="+encodeURIComponent(query),"地域情報・イベント告知"],
+  ["X検索","https://x.com/search?q="+encodeURIComponent(query),"主催者や会場の最新投稿"]
+ ];
+ $("count").textContent=links.length+"種類の検索";
+ $("results").innerHTML='<p class="meta">入力した条件を反映した検索リンクです。各検索先を開くと、外部サイト側の最新情報を確認できます。</p>'+links.map((item,i)=>'<div class="event"><h3>'+item[0]+'</h3><p class="meta">'+item[2]+'</p><p><a class="btn secondary" href="'+item[1]+'" target="_blank" rel="noopener">この条件で検索</a></p></div>').join("")+'<p class="notice">検索結果をアプリ内に自動取得する機能はまだありません。外部サイトの検索結果を自動収集するには、利用条件を満たすAPIまたはサーバー連携が必要です。</p>';
 }
 $("search").addEventListener("click",render);$("reset").addEventListener("click",()=>{["area","keyword","from","to"].forEach(x=>$(x).value="");$("genre").value="";render()});if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
