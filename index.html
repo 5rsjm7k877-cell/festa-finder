@@ -139,6 +139,10 @@ label{line-height:1.45}
 /* v100: intentional phrase wrapping for candidate tab */
 .collection-tab.candidate-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;white-space:nowrap;line-height:1.3;letter-spacing:-.035em;font-size:clamp(10px,2.9vw,13px)}
 .collection-tab.candidate-tab span{display:block;white-space:nowrap;max-width:100%}
+
+/* v101: intentional phrase wrapping for saved tab */
+.collection-tab.saved-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;white-space:nowrap;line-height:1.3;letter-spacing:-.035em;font-size:clamp(10px,2.9vw,13px)}
+.collection-tab.saved-tab span{display:block;white-space:nowrap;max-width:100%}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -149,7 +153,7 @@ label{line-height:1.45}
 <div id="calendarView"><div class="calendar-head"><button type="button" class="btn secondary" id="calendarPrev" aria-label="前の月">‹</button><h2 id="calendarTitle">カレンダー</h2><button type="button" class="btn secondary" id="calendarNext" aria-label="次の月">›</button></div><div id="calendarGrid" class="calendar-grid"></div><p class="notice">青：保存したイベント／オレンジ線：リマインダー。日付をタップすると登録日を選べます。</p><div id="calendarDayInfo" class="notice" aria-live="polite"></div></div>
 <div id="reminderView" hidden><div class="reminder-content"><div class="reminder-form"><div class="wide"><label for="reminderTitle">内容 *</label><input id="reminderTitle" placeholder="例：チケット販売開始を確認"></div><div><label for="reminderDate">日付 *</label><input id="reminderDate" type="date"></div><div><label for="reminderTime">時刻（任意）</label><input id="reminderTime" type="time"></div></div><div class="actions"><button type="button" class="btn" id="addReminder">リマインダーを追加</button></div><div id="reminderList"><p class="empty">リマインダーはまだありません。</p></div></div></div>
 </section></section>
-<nav class="collection-tabs" aria-label="画面切り替え"><button type="button" class="collection-tab" data-view="search" aria-selected="true">検索</button><button type="button" class="collection-tab candidate-tab" data-view="candidate" aria-selected="false"><span>見つけた</span><span>イベント候補</span></button><button type="button" class="collection-tab" data-view="saved" aria-selected="false">保存したイベント</button></nav>
+<nav class="collection-tabs" aria-label="画面切り替え"><button type="button" class="collection-tab" data-view="search" aria-selected="true">検索</button><button type="button" class="collection-tab candidate-tab" data-view="candidate" aria-selected="false"><span>見つけた</span><span>イベント候補</span></button><button type="button" class="collection-tab saved-tab" data-view="saved" aria-selected="false"><span>保存した</span><span>イベント</span></button></nav>
 <div id="searchView" class="collection-view" hidden>
 <section class="panel"><h2>イベントを検索</h2><label for="area">地域・エリア</label><input id="area" placeholder="例：東京、関東、北海道"><label for="keyword">キーワード</label><input id="keyword" placeholder="例：音楽、花火、フード"><div class="grid"><div><label for="from">開催開始日</label><input id="from" type="date"></div><div><label for="to">開催終了日</label><input id="to" type="date"></div></div><label for="genre">ジャンル</label><select id="genre"><option value="">すべて</option><option>音楽</option><option>食・グルメ</option><option>花火・祭り</option><option>アート・カルチャー</option><option>アウトドア</option></select><div class="actions"><button class="btn" id="search">イベントを検索</button><button class="btn secondary" id="reset">リセット</button></div><p class="notice">日付は片方だけでも指定できます。保存したイベントは指定期間と開催期間が重なる場合に表示します。</p></section>
 <section class="panel"><h2>検索リンク</h2><div id="results"><p class="empty">条件を指定して検索してください。</p></div></section>
@@ -325,5 +329,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-100").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-101").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
