@@ -281,6 +281,24 @@ label{line-height:1.45}
 #calendarView .calendar-head h2{color:#263238}
 #calendarView .calendar-weekday{color:#50565c}
 #calendarView .notice{color:#50565c}
+
+/* v113: clearer calendar cell separation and balanced spacing */
+#calendarView .calendar-grid{gap:6px}
+#calendarView .calendar-day{
+  border:1px solid #cbd0d2;
+  border-radius:8px;
+  min-height:40px;
+  box-shadow:0 1px 1px rgba(31,41,55,.06);
+}
+#calendarView .calendar-weekday{padding:8px 1px 5px}
+#calendarView .calendar-day.has-event{border-color:#86bda7}
+#calendarView .calendar-day.has-reminder{border-color:#d9a56d}
+#calendarView .calendar-day.has-event.has-reminder{border-color:#b8b8ad}
+#calendarView .calendar-day.selected{border-color:#1e293b!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+@media(max-width:480px){
+  #calendarView .calendar-grid{gap:4px}
+  #calendarView .calendar-day{min-height:36px;border-radius:7px}
+}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -467,5 +485,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-112").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-113").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
