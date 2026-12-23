@@ -242,7 +242,18 @@ label{line-height:1.45}
   #reminderList .reminder-item strong{font-size:13px}
   #reminderList .reminder-item .btn{padding:8px 10px}
 }
-\n/* v107: show selected-day event and reminder names */\n#calendarDayInfo{white-space:pre-line;overflow-wrap:anywhere}\n\n/* v108: calendar month navigation clears stale selected-day details */\n#calendarDayInfo{min-height:1.6em}\n</style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
+\n/* v107: show selected-day event and reminder names */\n#calendarDayInfo{white-space:pre-line;overflow-wrap:anywhere}\n\n/* v108: calendar month navigation clears stale selected-day details */\n#calendarDayInfo{min-height:1.6em}\n
+/* v109: add compact event/reminder markers to calendar dates */
+.calendar-day.has-event::before,.calendar-day.has-reminder::after{
+  content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;
+  pointer-events:none;
+}
+.calendar-day.has-event::before{left:calc(50% - 6px);background:#2563eb}
+.calendar-day.has-reminder::after{left:calc(50% + 2px);background:#f59e0b}
+.calendar-day.selected.has-event::before{background:#fff}
+.calendar-day.selected.has-reminder::after{background:#fbbf24}
+.calendar-day.has-event,.calendar-day.has-reminder{padding-bottom:12px}
+</style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
 <button type="button" class="dashboard-switch-tab" id="showCalendar" aria-selected="true">カレンダー</button>
@@ -428,5 +439,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-108").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-109").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
