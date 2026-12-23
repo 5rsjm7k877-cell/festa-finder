@@ -64,10 +64,10 @@ input,select,textarea{background:#fff;color:#172033;border-color:#cbd5e1}
 .reminder-panel details[open] #reminderDate,
 .reminder-panel details[open] #reminderTime{display:block;width:100%!important;max-width:100%!important;min-width:0!important;min-inline-size:0!important;max-inline-size:100%!important;box-sizing:border-box;padding:10px 6px;font-size:14px;overflow:hidden}
  
-/* v92: fixed shared calendar/reminder stage with slim vertical switch tabs */
-.dashboard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:16px}
+/* v93: left-side vertical tabs beside one shared content stage */
+.dashboard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:start;margin-bottom:16px}
 .dashboard-switcher{display:flex;flex-direction:column;gap:8px;min-width:0}
-.dashboard-switch-tab{flex:1;min-height:150px;writing-mode:vertical-rl;text-orientation:mixed;border:1px solid #d5deea;border-radius:12px;background:#edf1f7;color:#475569;padding:12px 8px;font:inherit;font-size:13px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+.dashboard-switch-tab{flex:0 0 150px;height:150px;min-height:150px;writing-mode:vertical-rl;text-orientation:mixed;border:1px solid #d5deea;border-radius:12px;background:#edf1f7;color:#475569;padding:12px 8px;font:inherit;font-size:13px;font-weight:800;letter-spacing:.12em;cursor:pointer}
 .dashboard-switch-tab[aria-selected="true"]{background:#2563eb;color:#fff;border-color:#2563eb;box-shadow:0 2px 8px rgba(37,99,235,.22)}
 .dashboard-stage{min-width:0;min-height:390px;padding:12px!important;overflow:hidden}
 #calendarView[hidden],#reminderView[hidden]{display:none}
@@ -76,7 +76,7 @@ input,select,textarea{background:#fff;color:#172033;border-color:#cbd5e1}
 #reminderView .reminder-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 #reminderView .reminder-form>div{min-width:0;width:100%}
 #reminderView .reminder-form input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
-@media(max-width:480px){.dashboard{grid-template-columns:48px minmax(0,1fr);gap:7px}.dashboard-switch-tab{min-height:145px;padding:10px 6px;font-size:12px}.dashboard-stage{padding:9px!important;min-height:390px}}
+@media(max-width:480px){.dashboard{grid-template-columns:48px minmax(0,1fr);gap:7px}.dashboard-switch-tab{flex-basis:145px;height:145px;min-height:145px;padding:10px 6px;font-size:12px}.dashboard-stage{padding:9px!important;min-height:390px}}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -260,5 +260,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-92").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-93").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
