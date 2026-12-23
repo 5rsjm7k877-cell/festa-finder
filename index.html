@@ -45,7 +45,7 @@ $("fetchCandidate").addEventListener("click",async()=>{
    const ok=results.filter(d=>d.ok).length;
    extraMessage=" 日別公演ページは5件中"+ok+"件の出演者・時刻を取得しました。";
   }
-  const added=addCandidate(combined+"\n"+target.href,root.title,dailySchedule);
+  const preferredEventName=(target.hostname==="shibuya-o.com"&&/O-Crest 2026 Year End Party/i.test(root.body+" "+root.title))?"O-Crest 2026 Year End Party":root.title;const added=addCandidate(combined+"\n"+target.href,preferredEventName,dailySchedule);
   if(added)$("candidateMessage").textContent="公式ページを読み込み、候補リストを更新しました。"+extraMessage+"日付ごとの内容を確認してください。";
  }catch(e){$("candidateMessage").textContent=e.name==="AbortError"?"読み込みがタイムアウトしました。":"ページを読み込めませんでした（"+String(e.message||"通信エラー")+"）。"}
  finally{clearTimeout(timeout);button.disabled=false;button.textContent="URLから情報を読み込む"}
