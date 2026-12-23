@@ -15,18 +15,13 @@ const $=id=>document.getElementById(id);window.addEventListener("error",e=>{cons
 const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function initCollectionTabs(){
- const candidate=$("candidatePanel"),saved=$("savedPanel");
- if(!candidate||!saved)return;
+ const candidate=$("candidatePanel"),saved=$("savedPanel"),save=$("savePanel");
+ if(!candidate||!saved||!save)return;
  const tabs=document.createElement("nav");tabs.className="collection-tabs";tabs.setAttribute("aria-label","イベント一覧の切り替え");
- const candidateButton=document.createElement("button");candidateButton.type="button";candidateButton.className="collection-tab";candidateButton.textContent="見つけたイベント候補";candidateButton.setAttribute("aria-controls","candidateView");
- const savedButton=document.createElement("button");savedButton.type="button";savedButton.className="collection-tab";savedButton.textContent="保存したイベント";savedButton.setAttribute("aria-controls","savedView");
- tabs.append(candidateButton,savedButton);
- const views=document.createElement("div");views.className="collection-views";
- const candidateView=document.createElement("div");candidateView.id="candidateView";candidateView.className="collection-view";
- const savedView=document.createElement("div");savedView.id="savedView";savedView.className="collection-view";
- candidate.parentNode.insertBefore(tabs,candidate);candidate.parentNode.insertBefore(views,candidate);
- candidateView.appendChild(candidate);savedView.appendChild(saved);views.append(candidateView,savedView);
- function activate(which){const isCandidate=which==="candidate";candidateView.hidden=!isCandidate;savedView.hidden=isCandidate;candidateButton.setAttribute("aria-selected",String(isCandidate));savedButton.setAttribute("aria-selected",String(!isCandidate));}
+ const candidateButton=document.createElement("button");candidateButton.type="button";candidateButton.className="collection-tab";candidateButton.textContent="見つけたイベント候補"; 
+ const savedButton=document.createElement("button");savedButton.type="button";savedButton.className="collection-tab";savedButton.textContent="保存したイベント";
+ tabs.append(candidateButton,savedButton);candidate.parentNode.insertBefore(tabs,candidate);
+ function activate(which){const isCandidate=which==="candidate";candidate.hidden=!isCandidate;save.hidden=!isCandidate;saved.hidden=isCandidate;candidateButton.setAttribute("aria-selected",String(isCandidate));savedButton.setAttribute("aria-selected",String(!isCandidate));}
  candidateButton.addEventListener("click",()=>activate("candidate"));savedButton.addEventListener("click",()=>activate("saved"));activate("candidate");
 }
 initCollectionTabs();
