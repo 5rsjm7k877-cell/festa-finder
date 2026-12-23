@@ -132,9 +132,12 @@ function initCollectionTabs(){
  const views={candidate:$("candidateView"),saved:$("savedView"),search:$("searchView")};
  const buttons=[...document.querySelectorAll(".collection-tab[data-view]")];
  function activate(which){
+  const savedScrollY=window.scrollY;
   Object.entries(views).forEach(([name,view])=>{if(view)view.hidden=name!==which;});
   buttons.forEach(button=>button.setAttribute("aria-selected",String(button.dataset.view===which)));
-  // Keep the current page scroll position when switching collection tabs.
+  // Prevent Safari's scroll anchoring from shifting the page after the view height changes.
+  document.documentElement.style.overflowAnchor="none";
+  requestAnimationFrame(()=>{window.scrollTo(0,savedScrollY);requestAnimationFrame(()=>window.scrollTo(0,savedScrollY));});
  }
  buttons.forEach(button=>button.addEventListener("click",()=>activate(button.dataset.view)));
  activate("search");
@@ -284,5 +287,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-97").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-98").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
