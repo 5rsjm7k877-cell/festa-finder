@@ -199,6 +199,23 @@ label{line-height:1.45}
   #candidateView .actions .btn{flex:1 1 145px;text-align:center}
   #candidateView input,#candidateView select{min-height:50px}
 }
+
+/* v105: improve saved event card hierarchy and action spacing */
+#savedPanel>h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 12px;line-height:1.45}
+#savedCount{font-size:13px;font-weight:700;color:#2563eb}
+#savedEvents .event{padding:16px;margin:12px 0 0;border:1px solid #e2e8f0;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(30,64,110,.045)}
+#savedEvents .event h3{margin:8px 0 9px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+#savedEvents .event .meta{line-height:1.75}
+#savedEvents .event>p{margin:9px 0}
+#savedEvents .event .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#savedEvents .event .actions .btn{flex:1 1 125px;text-align:center;min-height:44px;padding:10px 12px;font-size:13px}
+#savedEvents .event>p>.btn{display:inline-block;max-width:100%;white-space:normal;text-align:center}
+#savedEvents .event>button[data-delete]{margin-top:8px;min-height:42px;padding:9px 16px}
+@media(max-width:480px){
+  #savedEvents .event{padding:14px;margin-top:10px}
+  #savedEvents .event h3{font-size:16px}
+  #savedEvents .event .actions .btn{flex:1 1 135px}
+}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
