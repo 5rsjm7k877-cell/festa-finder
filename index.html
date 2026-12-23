@@ -206,5 +206,5 @@ $("calendarGrid").addEventListener("click",e=>{const d=e.target.dataset.calendar
 $("addReminder").addEventListener("click",()=>{const title=$("reminderTitle").value.trim(),date=$("reminderDate").value,time=$("reminderTime").value;if(!title||!date){alert("内容と日付を入力してください。");return}const items=loadReminders();items.push({id:String(Date.now())+Math.random().toString(16).slice(2),title,date,time});try{saveReminders(items);$("reminderTitle").value="";$("reminderTime").value="";selectedCalendarDate=date;renderReminders()}catch(e){alert("保存できませんでした。Safariの保存領域を確認してください。")}});
 $("reminderList").addEventListener("click",e=>{const id=e.target.dataset.reminderDelete;if(!id)return;if(confirm("このリマインダーを削除しますか？")){saveReminders(loadReminders().filter(r=>r.id!==id));renderReminders()}});
 renderReminders();renderCalendar();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-84").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-86").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
