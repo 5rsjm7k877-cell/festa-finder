@@ -275,6 +275,12 @@ label{line-height:1.45}
 #calendarView .calendar-weekday{color:#526783}
 #calendarView .notice{color:#526783}
 @media(max-width:480px){#calendarView{padding:9px}}
+
+/* v112: replace low-contrast blue calendar surface with warm neutral gray */
+#calendarView{background:#f1f1ed;border-color:#d4d4cc}
+#calendarView .calendar-head h2{color:#263238}
+#calendarView .calendar-weekday{color:#50565c}
+#calendarView .notice{color:#50565c}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -461,5 +467,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-111").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-112").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
