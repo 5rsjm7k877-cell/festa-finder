@@ -47,7 +47,7 @@ $("fetchCandidate").addEventListener("click",async()=>{
   }
   const added=addCandidate(combined+"\n"+target.href,root.title,dailySchedule);
   if(added)$("candidateMessage").textContent="公式ページを読み込み、候補リストを更新しました。"+extraMessage+"日付ごとの内容を確認してください。";
- catch(e){$("candidateMessage").textContent=e.name==="AbortError"?"読み込みがタイムアウトしました。":"ページを読み込めませんでした（"+String(e.message||"通信エラー")+"）。"}
+ }catch(e){$("candidateMessage").textContent=e.name==="AbortError"?"読み込みがタイムアウトしました。":"ページを読み込めませんでした（"+String(e.message||"通信エラー")+"）。"}
  finally{clearTimeout(timeout);button.disabled=false;button.textContent="URLから情報を読み込む"}
 });
 
