@@ -242,7 +242,7 @@ label{line-height:1.45}
   #reminderList .reminder-item strong{font-size:13px}
   #reminderList .reminder-item .btn{padding:8px 10px}
 }
-\n/* v107: show selected-day event and reminder names */\n#calendarDayInfo{white-space:pre-line;overflow-wrap:anywhere}\n</style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
+\n/* v107: show selected-day event and reminder names */\n#calendarDayInfo{white-space:pre-line;overflow-wrap:anywhere}\n\n/* v108: calendar month navigation clears stale selected-day details */\n#calendarDayInfo{min-height:1.6em}\n</style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
 <button type="button" class="dashboard-switch-tab" id="showCalendar" aria-selected="true">カレンダー</button>
@@ -418,8 +418,8 @@ function renderCalendar(){
  if(selectedCalendarDate){const es=events.filter(e=>e.start<=selectedCalendarDate&&(e.end||e.start)>=selectedCalendarDate);const rs=reminders.filter(r=>r.date===selectedCalendarDate);const eventLines=es.map(e=>"・"+(e.name||"名称未設定")+(e.venue?"（"+e.venue+"）":""));const reminderLines=rs.map(r=>"・"+r.title+(r.time?"（"+r.time+"）":""));$("calendarDayInfo").textContent=selectedCalendarDate+"：イベント "+es.length+"件／リマインダー "+rs.length+"件"+(es.length?"\n【イベント】\n"+eventLines.join("\n"):"")+(rs.length?"\n【リマインダー】\n"+reminderLines.join("\n"):"");}
 }
 function renderReminders(){const items=loadReminders().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$("reminderList").innerHTML=items.length?items.map(r=>'<div class="reminder-item"><div><strong>'+safe(r.title)+'</strong><small>'+safe(r.date)+(r.time?" "+safe(r.time):"")+'</small></div><button type="button" class="btn danger" data-reminder-delete="'+safe(r.id)+'">削除</button></div>').join(""):'<p class="empty">リマインダーはまだありません。</p>';renderCalendar()}
-$("calendarPrev").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()});
-$("calendarNext").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()});
+$("calendarPrev").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);selectedCalendarDate=null;$("calendarDayInfo").textContent="日付を選択すると、その日のイベントとリマインダーを確認できます。";renderCalendar()});
+$("calendarNext").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);selectedCalendarDate=null;$("calendarDayInfo").textContent="日付を選択すると、その日のイベントとリマインダーを確認できます。";renderCalendar()});
 $("calendarGrid").addEventListener("click",e=>{const d=e.target.dataset.calendarDate;if(!d)return;selectedCalendarDate=d;$("reminderDate").value=d;renderCalendar()});
 $("addReminder").addEventListener("click",()=>{const title=$("reminderTitle").value.trim(),date=$("reminderDate").value,time=$("reminderTime").value;if(!title||!date){alert("内容と日付を入力してください。");return}const items=loadReminders();items.push({id:String(Date.now())+Math.random().toString(16).slice(2),title,date,time});try{saveReminders(items);$("reminderTitle").value="";$("reminderTime").value="";selectedCalendarDate=date;renderReminders()}catch(e){alert("保存できませんでした。Safariの保存領域を確認してください。")}});
 $("reminderList").addEventListener("click",e=>{const id=e.target.dataset.reminderDelete;if(!id)return;if(confirm("このリマインダーを削除しますか？")){saveReminders(loadReminders().filter(r=>r.id!==id));renderReminders()}});
@@ -428,5 +428,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-107").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-108").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
