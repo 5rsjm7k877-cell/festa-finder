@@ -134,7 +134,7 @@ function initCollectionTabs(){
  function activate(which){
   Object.entries(views).forEach(([name,view])=>{if(view)view.hidden=name!==which;});
   buttons.forEach(button=>button.setAttribute("aria-selected",String(button.dataset.view===which)));
-  window.scrollTo({top:0,behavior:"auto"});
+  // Keep the current page scroll position when switching collection tabs.
  }
  buttons.forEach(button=>button.addEventListener("click",()=>activate(button.dataset.view)));
  activate("search");
@@ -284,5 +284,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-96").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-97").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
