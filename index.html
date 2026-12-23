@@ -172,6 +172,33 @@ label{line-height:1.45}
   #searchView .actions .btn{flex:1 1 130px;text-align:center}
   #searchView input,#searchView select{min-height:50px}
 }
+
+/* v104: improve candidate entry, saved-event form and candidate cards */
+#candidateView>.panel{padding:18px}
+#candidateView>.panel h2{margin:0 0 12px;line-height:1.45}
+#candidateView .notice{line-height:1.65}
+#candidateView label{display:block;margin:15px 0 7px;font-size:13px;font-weight:650;line-height:1.45}
+#candidateView input,#candidateView select,#candidateView textarea{
+  width:100%;min-height:48px;padding:12px 13px;border-radius:12px;
+  font-size:16px;line-height:1.5;
+}
+#candidateView textarea{min-height:104px;resize:vertical}
+#candidateView input:focus-visible,#candidateView select:focus-visible,#candidateView textarea:focus-visible{
+  outline:3px solid rgba(37,99,235,.2);border-color:#2563eb;
+}
+#candidateView .grid{gap:12px}
+#candidateView .actions{gap:10px;margin-top:16px}
+#candidateView .actions .btn{min-height:48px;padding:12px 14px}
+#candidateList .event{padding:16px;margin-top:12px;border-radius:14px}
+#candidateList .event h3{margin:0 0 9px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+#candidateList .event .meta{line-height:1.7}
+#candidateList .event .actions{margin-top:14px}
+#candidateStatus{padding:8px 0}
+@media(max-width:480px){
+  #candidateView>.panel{padding:15px}
+  #candidateView .actions .btn{flex:1 1 145px;text-align:center}
+  #candidateView input,#candidateView select{min-height:50px}
+}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -358,5 +385,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-103").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-104").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
