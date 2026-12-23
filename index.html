@@ -63,10 +63,30 @@ input,select,textarea{background:#fff;color:#172033;border-color:#cbd5e1}
 .reminder-panel details[open] #reminderTitle,
 .reminder-panel details[open] #reminderDate,
 .reminder-panel details[open] #reminderTime{display:block;width:100%!important;max-width:100%!important;min-width:0!important;min-inline-size:0!important;max-inline-size:100%!important;box-sizing:border-box;padding:10px 6px;font-size:14px;overflow:hidden}
+ 
+/* v92: fixed shared calendar/reminder stage with slim vertical switch tabs */
+.dashboard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:16px}
+.dashboard-switcher{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dashboard-switch-tab{flex:1;min-height:150px;writing-mode:vertical-rl;text-orientation:mixed;border:1px solid #d5deea;border-radius:12px;background:#edf1f7;color:#475569;padding:12px 8px;font:inherit;font-size:13px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+.dashboard-switch-tab[aria-selected="true"]{background:#2563eb;color:#fff;border-color:#2563eb;box-shadow:0 2px 8px rgba(37,99,235,.22)}
+.dashboard-stage{min-width:0;min-height:390px;padding:12px!important;overflow:hidden}
+#calendarView[hidden],#reminderView[hidden]{display:none}
+#reminderView{max-height:560px;overflow-y:auto;min-width:0}
+#reminderView .reminder-content{padding-top:0}
+#reminderView .reminder-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#reminderView .reminder-form>div{min-width:0;width:100%}
+#reminderView .reminder-form input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:480px){.dashboard{grid-template-columns:48px minmax(0,1fr);gap:7px}.dashboard-switch-tab{min-height:145px;padding:10px 6px;font-size:12px}.dashboard-stage{padding:9px!important;min-height:390px}}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
-<section class="dashboard" aria-label="リマインダーとカレンダー">
-<section class="panel reminder-panel"><details id="reminderDetails"><summary class="reminder-summary">リマインダー</summary><div class="reminder-content"><div class="reminder-form"><div class="wide"><label for="reminderTitle">内容 *</label><input id="reminderTitle" placeholder="例：チケット販売開始を確認"></div><div><label for="reminderDate">日付 *</label><input id="reminderDate" type="date"></div><div><label for="reminderTime">時刻（任意）</label><input id="reminderTime" type="time"></div></div><div class="actions"><button type="button" class="btn" id="addReminder">リマインダーを追加</button></div><div id="reminderList"><p class="empty">リマインダーはまだありません。</p></div></div></details></section>
-<section class="panel calendar-panel"><details id="calendarDetails" open><summary class="calendar-fold-summary">カレンダー</summary><div class="calendar-fold-content"><div class="calendar-head"><button type="button" class="btn secondary" id="calendarPrev" aria-label="前の月">‹</button><h2 id="calendarTitle">カレンダー</h2><button type="button" class="btn secondary" id="calendarNext" aria-label="次の月">›</button></div><div id="calendarGrid" class="calendar-grid"></div><p class="notice">青：保存したイベント／オレンジ線：リマインダー。日付をタップすると登録日を選べます。</p><div id="calendarDayInfo" class="notice" aria-live="polite"></div></div></details></section></section>
+<section class="dashboard" aria-label="カレンダーとリマインダー">
+<nav class="dashboard-switcher" aria-label="表示切り替え">
+<button type="button" class="dashboard-switch-tab" id="showCalendar" aria-selected="true">カレンダー</button>
+<button type="button" class="dashboard-switch-tab" id="showReminder" aria-selected="false">リマインダー</button>
+</nav>
+<section class="panel dashboard-stage">
+<div id="calendarView"><div class="calendar-head"><button type="button" class="btn secondary" id="calendarPrev" aria-label="前の月">‹</button><h2 id="calendarTitle">カレンダー</h2><button type="button" class="btn secondary" id="calendarNext" aria-label="次の月">›</button></div><div id="calendarGrid" class="calendar-grid"></div><p class="notice">青：保存したイベント／オレンジ線：リマインダー。日付をタップすると登録日を選べます。</p><div id="calendarDayInfo" class="notice" aria-live="polite"></div></div>
+<div id="reminderView" hidden><div class="reminder-content"><div class="reminder-form"><div class="wide"><label for="reminderTitle">内容 *</label><input id="reminderTitle" placeholder="例：チケット販売開始を確認"></div><div><label for="reminderDate">日付 *</label><input id="reminderDate" type="date"></div><div><label for="reminderTime">時刻（任意）</label><input id="reminderTime" type="time"></div></div><div class="actions"><button type="button" class="btn" id="addReminder">リマインダーを追加</button></div><div id="reminderList"><p class="empty">リマインダーはまだありません。</p></div></div></div>
+</section></section>
 <nav class="collection-tabs" aria-label="画面切り替え"><button type="button" class="collection-tab" data-view="search" aria-selected="true">検索</button><button type="button" class="collection-tab" data-view="candidate" aria-selected="false">見つけたイベント候補</button><button type="button" class="collection-tab" data-view="saved" aria-selected="false">保存したイベント</button></nav>
 <div id="searchView" class="collection-view" hidden>
 <section class="panel"><h2>イベントを検索</h2><label for="area">地域・エリア</label><input id="area" placeholder="例：東京、関東、北海道"><label for="keyword">キーワード</label><input id="keyword" placeholder="例：音楽、花火、フード"><div class="grid"><div><label for="from">開催開始日</label><input id="from" type="date"></div><div><label for="to">開催終了日</label><input id="to" type="date"></div></div><label for="genre">ジャンル</label><select id="genre"><option value="">すべて</option><option>音楽</option><option>食・グルメ</option><option>花火・祭り</option><option>アート・カルチャー</option><option>アウトドア</option></select><div class="actions"><button class="btn" id="search">イベントを検索</button><button class="btn secondary" id="reset">リセット</button></div><p class="notice">日付は片方だけでも指定できます。保存したイベントは指定期間と開催期間が重なる場合に表示します。</p></section>
@@ -236,7 +256,9 @@ $("calendarGrid").addEventListener("click",e=>{const d=e.target.dataset.calendar
 $("addReminder").addEventListener("click",()=>{const title=$("reminderTitle").value.trim(),date=$("reminderDate").value,time=$("reminderTime").value;if(!title||!date){alert("内容と日付を入力してください。");return}const items=loadReminders();items.push({id:String(Date.now())+Math.random().toString(16).slice(2),title,date,time});try{saveReminders(items);$("reminderTitle").value="";$("reminderTime").value="";selectedCalendarDate=date;renderReminders()}catch(e){alert("保存できませんでした。Safariの保存領域を確認してください。")}});
 $("reminderList").addEventListener("click",e=>{const id=e.target.dataset.reminderDelete;if(!id)return;if(confirm("このリマインダーを削除しますか？")){saveReminders(loadReminders().filter(r=>r.id!==id));renderReminders()}});
 renderReminders();renderCalendar();
-$("reminderDetails").addEventListener("toggle",()=>{if($("reminderDetails").open&&$("calendarDetails").open)$("calendarDetails").open=false;});
-$("calendarDetails").addEventListener("toggle",()=>{if($("calendarDetails").open&&$("reminderDetails").open)$("reminderDetails").open=false;});
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-91").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+function switchDashboardView(which){const calendar=which==="calendar";$("calendarView").hidden=!calendar;$("reminderView").hidden=calendar;$("showCalendar").setAttribute("aria-selected",String(calendar));$("showReminder").setAttribute("aria-selected",String(!calendar));}
+$("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
+$("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
+switchDashboardView("calendar");
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-92").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
