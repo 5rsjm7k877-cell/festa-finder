@@ -101,6 +101,40 @@ input,select,textarea{background:#fff;color:#172033;border-color:#cbd5e1}
 #reminderView .reminder-form>div:nth-child(3){width:125px!important;max-width:100%!important;min-width:0!important;overflow:hidden}
 #reminderView #reminderDate{display:block!important;width:150px!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding-left:6px!important;padding-right:4px!important;font-size:14px!important}
 #reminderView #reminderTime{display:block!important;width:125px!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding-left:6px!important;padding-right:4px!important;font-size:14px!important}
+
+/* v99: refined Japanese typography and balanced wrapping */
+html{scroll-behavior:smooth}
+h1,h2,h3,label,.btn,.collection-tab,.dashboard-switch-tab,.reminder-summary,.calendar-head h2{
+  line-break:strict;
+  word-break:normal;
+  text-wrap:pretty;
+}
+h1,h2,h3,.collection-tab,.dashboard-switch-tab,.reminder-summary{
+  text-wrap:balance;
+}
+.collection-tab{
+  min-height:48px;
+  padding:10px 5px;
+  font-size:clamp(11px,3.1vw,14px);
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:normal;
+  letter-spacing:-.02em;
+}
+.dashboard-switch-tab{
+  line-height:1.5;
+  overflow-wrap:normal;
+}
+label{line-height:1.45}
+.btn{line-height:1.4;white-space:normal;text-wrap:balance}
+.event h3{line-height:1.45;text-wrap:pretty}
+.event p,.meta{line-break:strict;word-break:normal}
+.event a:not(.btn){overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:480px){
+  header h1{font-size:clamp(25px,7vw,29px);letter-spacing:-.035em}
+  .collection-tabs{gap:6px;padding:8px}
+  .collection-tab{padding:9px 3px;min-height:50px}
+}
 </style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
@@ -287,5 +321,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-98").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-99").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
