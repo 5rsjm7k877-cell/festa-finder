@@ -242,7 +242,7 @@ label{line-height:1.45}
   #reminderList .reminder-item strong{font-size:13px}
   #reminderList .reminder-item .btn{padding:8px 10px}
 }
-</style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
+\n/* v107: show selected-day event and reminder names */\n#calendarDayInfo{white-space:pre-line;overflow-wrap:anywhere}\n</style></head><body><header><div class="wrap"><small>EVENT DISCOVERY</small><h1>FESTA FINDER</h1><p>行きたいフェス・イベントを見つけよう。</p></div></header><main class="wrap">
 <section class="dashboard" aria-label="カレンダーとリマインダー">
 <nav class="dashboard-switcher" aria-label="表示切り替え">
 <button type="button" class="dashboard-switch-tab" id="showCalendar" aria-selected="true">カレンダー</button>
@@ -415,7 +415,7 @@ function renderCalendar(){
  const names=["日","月","火","水","木","金","土"];let out=names.map(n=>'<div class="calendar-weekday">'+n+'</div>').join("");
  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=dateKey(d.getFullYear(),d.getMonth(),d.getDate()),classes=["calendar-day"];if(d.getMonth()!==m)classes.push("other");if(dateKey(today.getFullYear(),today.getMonth(),today.getDate())===key)classes.push("today");if(eventDates.has(key))classes.push("has-event");if(reminderDates.has(key))classes.push("has-reminder");if(selectedCalendarDate===key)classes.push("selected");out+='<button type="button" class="'+classes.join(" ")+'" data-calendar-date="'+key+'">'+d.getDate()+'</button>';}
  $("calendarGrid").innerHTML=out;
- if(selectedCalendarDate){const es=events.filter(e=>e.start<=selectedCalendarDate&&(e.end||e.start)>=selectedCalendarDate);const rs=reminders.filter(r=>r.date===selectedCalendarDate);$("calendarDayInfo").textContent=selectedCalendarDate+"：イベント "+es.length+"件／リマインダー "+rs.length+"件";}
+ if(selectedCalendarDate){const es=events.filter(e=>e.start<=selectedCalendarDate&&(e.end||e.start)>=selectedCalendarDate);const rs=reminders.filter(r=>r.date===selectedCalendarDate);const eventLines=es.map(e=>"・"+(e.name||"名称未設定")+(e.venue?"（"+e.venue+"）":""));const reminderLines=rs.map(r=>"・"+r.title+(r.time?"（"+r.time+"）":""));$("calendarDayInfo").textContent=selectedCalendarDate+"：イベント "+es.length+"件／リマインダー "+rs.length+"件"+(es.length?"\n【イベント】\n"+eventLines.join("\n"):"")+(rs.length?"\n【リマインダー】\n"+reminderLines.join("\n"):"");}
 }
 function renderReminders(){const items=loadReminders().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$("reminderList").innerHTML=items.length?items.map(r=>'<div class="reminder-item"><div><strong>'+safe(r.title)+'</strong><small>'+safe(r.date)+(r.time?" "+safe(r.time):"")+'</small></div><button type="button" class="btn danger" data-reminder-delete="'+safe(r.id)+'">削除</button></div>').join(""):'<p class="empty">リマインダーはまだありません。</p>';renderCalendar()}
 $("calendarPrev").addEventListener("click",()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()});
@@ -428,5 +428,5 @@ function switchDashboardView(which){const calendar=which==="calendar";$("calenda
 $("showCalendar").addEventListener("click",()=>switchDashboardView("calendar"));
 $("showReminder").addEventListener("click",()=>switchDashboardView("reminder"));
 switchDashboardView("calendar");
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-106").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js?v=20261223-107").catch(err=>{const s=$("storageStatus");if(s)s.textContent="更新機能の登録に失敗しました："+String(err.message||err)});});}
 </script></body></html>
